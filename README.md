@@ -133,27 +133,6 @@ Search: the user can choose between matching all words or any word. Quoted phras
 
 Frontend: responsive layout, visible result count, query preserved after searching, clear empty-result messages and a match-mode selector. No JavaScript or external CSS library is needed.
 
-## 7. Tests
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-The tests start a temporary local HTTP server and crawl the sample site. They check that four HTML pages are found, including a page only reachable through another page, and that non-HTML and external links are skipped. The search/frontend test creates a temporary index and uses Flask's test client. No real website is needed for these tests.
-
-Testing: the crawler test passed against the included local website and the Python files passed syntax checks. The search engine also ran locally on Windows after installing the requirements and resolving the crawl issue. The full automated test suite can be run with the command above.
-
-## 8. Repository / submission
-
-The generated `indexdir/` is excluded by `.gitignore` because it can be rebuilt with the crawler. Submit the project ZIP or commit these source files to a repository. To initialize a new local repository:
-
-```bash
-git init
-git add .
-git commit -m "Add search engine project"
-```
-
-For GitHub or GitLab, create an empty remote repository, add its URL as `origin`, and push your branch. For a private repository, invite `tthelen` as instructed. Deployment on the demo server is optional and is not included here.
 
 ## Documentation used
 
