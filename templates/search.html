@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Search{% if q %} - {{ q }}{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <a class="brand" href="{{ url_for('home') }}">Web<span>Search</span></a>
+            <p class="muted">A small search engine for a single website</p>
+        </header>
+        <form action="{{ url_for('search_page') }}" method="get" role="search">
+            <label for="query">Search the indexed pages</label>
+            <div class="search-row">
+                <input id="query" type="search" name="q" value="{{ q }}" placeholder="Enter a word or phrase" required>
+                <button type="submit">Search</button>
+            </div>
+            <div class="options">
+                <label for="mode">Match</label>
+                <select id="mode" name="mode">
+                    <option value="all" {% if mode == 'all' %}selected{% endif %}>All words</option>
+                    <option value="any" {% if mode == 'any' %}selected{% endif %}>Any word</option>
+                </select>
+                <span>Use quotes for an exact phrase.</span>
+            </div>
+        </form>
+        {% if not count %}
+            <p class="notice">No pages indexed yet. Run crawler.py first.</p>
+        {% elif results is none %}
+            <p class="muted">{{ count }} pages available to search.</p>
+        {% elif not q %}
+            <p class="notice">Enter something to search for.</p>
+        {% else %}
+            <p class="muted" role="status">{{ results|length }} result{% if results|length != 1 %}s{% endif %} for “{{ q }}” · {{ count }} indexed pages</p>
+            {% for result in results %}
+                <article>
+                    <div class="url">{{ result.url }}</div>
+                    <h2><a href="{{ result.url }}">{{ result.title }}</a></h2>
+                    <p>{% if result.highlight %}{{ result.highlight|safe }}{% else %}{{ result.teaser }}{% endif %}</p>
+                </article>
+            {% else %}
+                <p class="notice">No matching pages. Try a different word or switch to Any word.</p>
+            {% endfor %}
+        {% endif %}
+    </main>
+</body>
+</html>
