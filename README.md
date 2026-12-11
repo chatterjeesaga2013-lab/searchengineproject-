@@ -127,11 +127,6 @@ Flask has two GET routes:
 - `/` displays the search form and number of indexed pages.
 - `/search?q=library&mode=all` parses the query, reads the index and displays the results.
 
-## 6. Extra features
-
-Search: the user can choose between matching all words or any word. Quoted phrases are also supported (using the indexed tokens), and title matches are boosted. The result excerpt highlights matching words where possible.
-
-Frontend: responsive layout, visible result count, query preserved after searching, clear empty-result messages and a match-mode selector. No JavaScript or external CSS library is needed.
 
 
 ## Documentation used
